@@ -190,7 +190,9 @@ func newStore(
 }
 
 // rebindPostgres rewrites ? placeholders to $1, $2, … so the ?-style
-// queries in this package run unchanged on PostgreSQL.
+// queries in this package run unchanged on PostgreSQL. It rewrites every
+// ?, including one inside a string literal, so queries in this package
+// must keep all dynamic text in bound parameters, never inline literals.
 func rebindPostgres(query string) string {
 	var b strings.Builder
 	b.Grow(len(query))
