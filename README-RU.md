@@ -203,6 +203,16 @@ go test ./...   # модульные тесты (парсер, периоды, �
 go vet ./...
 ```
 
+Тесты хранилища по умолчанию выполняются на SQLite, а при заданном
+`KARMABOT_TEST_POSTGRES_DSN` — дополнительно на PostgreSQL
+(база должна быть одноразовой):
+
+```bash
+KARMABOT_TEST_POSTGRES_DSN='postgres://karmabot:karmabot@localhost:5432/karmabot_test?sslmode=disable' go test ./...
+```
+
+CI прогоняет оба бэкенда на каждый push и pull request.
+
 Структура проекта:
 
 ```

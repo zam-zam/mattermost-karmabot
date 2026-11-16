@@ -1,0 +1,46 @@
+name: Test
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+    branches:
+      - master
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    # The storage suite runs against SQLite always and PostgreSQL when
+    # KARMABOT_TEST_POSTGRES_DSN is set; the service below supplies the
+    # database, mirroring the production version in docker-compose.postgres.yml.
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: karmabot
+          POSTGRES_PASSWORD: karmabot
+          POSTGRES_DB: karmabot_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U karmabot -d karmabot_test"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Test
+        env:
+          KARMABOT_TEST_POSTGRES_DSN: postgres://karmabot:karmabot@localhost:5432/karmabot_test?sslmode=disable
+        run: go test -v ./...

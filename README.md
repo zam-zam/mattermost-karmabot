@@ -201,6 +201,15 @@ go test ./...   # unit tests (parser, periods, limits, storage)
 go vet ./...
 ```
 
+Storage tests run against SQLite by default and also against PostgreSQL
+when `KARMABOT_TEST_POSTGRES_DSN` points at a throwaway database:
+
+```bash
+KARMABOT_TEST_POSTGRES_DSN='postgres://karmabot:karmabot@localhost:5432/karmabot_test?sslmode=disable' go test ./...
+```
+
+CI runs both backends on every push and pull request.
+
 Layout:
 
 ```
