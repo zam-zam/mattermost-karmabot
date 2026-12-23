@@ -1,11 +1,38 @@
 ## [unreleased]
 
+### 📚 Documentation
+
+- Warn that rebindPostgres rewrites ? inside string literals
+
+### ⚙️ Miscellaneous Tasks
+
+- Test storage against postgres service alongside sqlite
+## [1.6.2] - 2026-11-16
+
+### 🐛 Bug Fixes
+
+- Giver_username should be in GROUP BY for postgresql statement to work properly
+## [1.6.1] - 2026-11-16
+
+### ⚙️ Miscellaneous Tasks
+
+- Build on correct go version image
+## [1.6.0] - 2026-11-16
+
 ### 🚀 Features
 
-- Karma reasons: the text after a mention in `++` is stored per grant and echoed in the reply
-- Summaries (`top` and period results) show who gave each user karma and why, grouped by giver; reasonless grants show just the count
+- Ability to add reason to karma givings
+
+### ⚙️ Miscellaneous Tasks
+
+- Update go to 1.26.11
+## [1.5.0] - 2026-10-15
+
+### 🚀 Features
+
 - Retry transient Mattermost REST failures with capped backoff
 - Calendar week/month periods with configurable timezone and rollover time
+- If user mentions bot wrong (mid-text or wrong order) - bot will send help message
 
 ### 📚 Documentation
 
